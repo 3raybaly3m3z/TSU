@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Turkish Sallon Ufuk — Sallon Flokësh në Ferizaj</title>
-  <meta name="description" content="Turkish Sallon Ufuk në Ferizaj, Kosovë. Prerje precize, balayage, trajtime me keratinë, zgjatje flokësh dhe frizura për dasma e raste të veçanta. Rezervime me telefon, Instagram ose Messenger." />
+  <meta name="description" content="Turkish Sallon Ufuk në Ferizaj, Kosovë. Prerje precize, balayage, ngjyrosje, trajtime me keratinë dhe zgjatje flokësh. Rezervime me telefon, Instagram ose Messenger." />
   <meta name="theme-color" content="#0A0B0A" />
 
   <!-- Favicon -->
@@ -104,7 +104,7 @@
       border-color: rgba(242, 239, 233, 0.09);
     }
     .hairline-gold {
-      border-color: rgba(198, 164, 99, 0.26);
+      border-color: rgba(198, 164, 99, 0.28);
     }
 
     .btn-primary {
@@ -131,6 +131,20 @@
       background:
         radial-gradient(ellipse 70% 120% at 15% 50%, rgba(22, 54, 38, 0.42) 0%, transparent 70%),
         #0E1612;
+    }
+
+    /* Featured signature service showcase surface */
+    .featured-service-card {
+      background:
+        radial-gradient(ellipse 65% 110% at 10% 15%, rgba(22, 54, 38, 0.45) 0%, transparent 68%),
+        radial-gradient(ellipse 45% 80% at 95% 90%, rgba(198, 164, 99, 0.10) 0%, transparent 65%),
+        #101412;
+      border: 1px solid rgba(198, 164, 99, 0.34);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .featured-service-card:hover {
+      border-color: rgba(222, 194, 138, 0.6);
+      box-shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.8);
     }
 
     .dark-map {
@@ -248,7 +262,7 @@
               </h1>
 
               <p class="mt-6 sm:mt-7 text-sm sm:text-base font-light text-stone max-w-lg leading-[1.78]" data-i18n="heroSubtitle">
-                Prerje precize, balayage natyral, trajtime me keratinë dhe frizura për dasma e raste të veçanta — në një ambient modern në qendër të Ferizajt.
+                Prerje precize, balayage natyral, trajtime me keratinë dhe zgjatje flokësh — në një ambient modern në qendër të Ferizajt.
               </p>
 
               <!-- Primary & Secondary Actions -->
@@ -362,7 +376,7 @@
     </section>
 
     <!-- =========================================================
-         4. SERVICES MENU (8 BALANCED ITEMS, NO PRICES)
+         4. SERVICES MENU (WITH FEATURED EXTENSIONS SHOWCASE)
          ========================================================= -->
     <section id="services" class="scroll-mt-24 border-b hairline">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-20 lg:py-28">
@@ -382,7 +396,7 @@
           <!-- Populated by JS -->
         </div>
 
-        <!-- Services List -->
+        <!-- Services Grid + Featured Extensions Card -->
         <div id="services-grid" class="grid grid-cols-1 lg:grid-cols-2 lg:gap-x-14 reveal">
           <!-- Populated by JS -->
         </div>
@@ -687,7 +701,7 @@
         heroEyebrow: 'Rr. Rexhep Bislimi • Ferizaj, Kosovë',
         heroTitle1: 'Mjeshtëri turke',
         heroTitle2: 'në çdo detaj.',
-        heroSubtitle: 'Prerje precize, balayage natyral, trajtime me keratinë dhe frizura për dasma e raste të veçanta — në një ambient modern në qendër të Ferizajt.',
+        heroSubtitle: 'Prerje precize, balayage natyral, trajtime me keratinë dhe zgjatje flokësh — në një ambient modern në qendër të Ferizajt.',
         heroCtaBook: 'Rezervo Termin',
         metaStatusLabel: 'Salloni',
         metaHoursLabel: 'Orari',
@@ -708,11 +722,13 @@
         servicesTitle: 'Shërbimet',
         servicesSubtitle: 'Zgjidhni shërbimin për të rezervuar terminin përmes telefonit, Instagramit ose Messenger-it.',
         bookBtn: 'Rezervo',
+        featuredEyebrow: 'Specialiteti Ynë',
+        featuredBookBtn: 'Rezervo Termin',
         catAll: 'Të gjitha',
         catCut: 'Prerje & Stilim',
         catColor: 'Ngjyrosje & Balayage',
         catTreatments: 'Trajtime',
-        catSpecial: 'Nuse & Extensions',
+        catExtensions: 'Extensions',
         galleryEyebrow: 'Galeria',
         galleryTitle: 'Punimet & Salloni',
         repEyebrow: 'Besimi i Klientëve',
@@ -754,7 +770,7 @@
         heroEyebrow: 'Rexhep Bislimi • Ferizaj, Kosovo',
         heroTitle1: 'Turkish hair craft',
         heroTitle2: 'in every detail.',
-        heroSubtitle: 'Precision cuts, seamless balayage, restorative keratin treatments, and occasion styling inside a modern salon in central Ferizaj.',
+        heroSubtitle: 'Precision cuts, seamless balayage, restorative keratin treatments, and hair extensions inside a modern salon in central Ferizaj.',
         heroCtaBook: 'Book Appointment',
         metaStatusLabel: 'Salon',
         metaHoursLabel: 'Hours',
@@ -775,11 +791,13 @@
         servicesTitle: 'Services',
         servicesSubtitle: 'Select any treatment below to arrange your appointment by phone, Instagram, or Messenger.',
         bookBtn: 'Book',
+        featuredEyebrow: 'Our Signature',
+        featuredBookBtn: 'Book Appointment',
         catAll: 'All',
         catCut: 'Cut & Styling',
         catColor: 'Color & Balayage',
         catTreatments: 'Treatments',
-        catSpecial: 'Bridal & Extensions',
+        catExtensions: 'Extensions',
         galleryEyebrow: 'Gallery',
         galleryTitle: 'Our Work & Salon',
         repEyebrow: 'Reputation',
@@ -821,7 +839,7 @@
         heroEyebrow: 'Rexhep Bislimi • Ferizaj, Kosova',
         heroTitle1: 'Her detayda',
         heroTitle2: 'Türk ustalığı.',
-        heroSubtitle: 'Ferizaj merkezindeki modern salonumuzda profesyonel kesim, doğal balyaj, keratin bakımı ve özel gün saç tasarımları.',
+        heroSubtitle: 'Ferizaj merkezindeki modern salonumuzda profesyonel kesim, doğal balyaj, keratin bakımı ve saç kaynak uygulamaları.',
         heroCtaBook: 'Randevu Al',
         metaStatusLabel: 'Salon',
         metaHoursLabel: 'Saatler',
@@ -842,11 +860,13 @@
         servicesTitle: 'Hizmetler',
         servicesSubtitle: 'Randevu almak istediğiniz hizmeti seçerek telefon, Instagram veya Messenger üzerinden bize ulaşabilirsiniz.',
         bookBtn: 'Randevu',
+        featuredEyebrow: 'Özel Uzmanlığımız',
+        featuredBookBtn: 'Randevu Al',
         catAll: 'Tümü',
         catCut: 'Kesim & Fön',
         catColor: 'Boya & Balyaj',
         catTreatments: 'Bakımlar',
-        catSpecial: 'Gelin & Kaynak',
+        catExtensions: 'Saç Kaynak',
         galleryEyebrow: 'Galeri',
         galleryTitle: 'Çalışmalarımız & Salon',
         repEyebrow: 'Güven',
@@ -881,7 +901,7 @@
     };
 
     // ---------------------------------------------------------
-    // 4. SERVICES (8 BALANCED ITEMS — 2 PER CATEGORY, NO PRICES)
+    // 4. SERVICES (EXTENSIONS FEATURED AS FLAGSHIP SHOWCASE)
     // ---------------------------------------------------------
     const SERVICES = [
       {
@@ -939,21 +959,30 @@
         },
       },
       {
-        category: 'special',
-        name: { sq: 'Frizura për Nuse & Raste të Veçanta', en: 'Bridal & Occasion Styling', tr: 'Gelin & Özel Gün Saçı' },
-        desc: {
-          sq: 'Frizura elegante për dasma e mbrëmje, që mbajnë formën gjatë gjithë natës.',
-          en: 'Refined updos and occasion waves designed to hold all night.',
-          tr: 'Düğün ve davetler için gün boyu formunu koruyan zarif tasarımlar.',
-        },
-      },
-      {
-        category: 'special',
+        category: 'extensions',
+        featured: true,
         name: { sq: 'Zgjatje Flokësh (Extensions)', en: 'Hair Extensions', tr: 'Saç Kaynak (Extensions)' },
         desc: {
-          sq: 'Zgjatje natyrale me flokë cilësorë për gjatësi dhe volum të plotë.',
-          en: 'Natural-looking hair extensions tailored for seamless length and fullness.',
-          tr: 'Doğal görünümlü, saç yapınıza uyumlu uzunluk ve dolgunluk kazandıran kaynak uygulamaları.',
+          sq: 'Specialiteti ynë kryesor. Zgjatje me flokë cilësorë natyralë, të përshtatur me ngjyrën dhe strukturën e flokut tuaj për gjatësi dhe volum maksimal.',
+          en: 'Our most requested specialty. Premium natural hair extensions custom-matched to your shade and texture for effortless length and fullness.',
+          tr: 'En çok tercih edilen özel uygulamamız. Saç renginize ve yapınıza birebir uyumlu, kaliteli doğal saçlarla kusursuz uzunluk ve dolgunluk.',
+        },
+        highlights: {
+          sq: [
+            'Flokë 100% natyralë të cilësisë së lartë',
+            'Përshtatje perfekte me ngjyrën tuaj',
+            'Rezultat i padukshëm, i lehtë dhe komod',
+          ],
+          en: [
+            '100% natural, salon-grade hair',
+            'Seamless custom color matching',
+            'Lightweight, invisible finish',
+          ],
+          tr: [
+            '%100 doğal, seçkin kaliteli saçlar',
+            'Saç renginizle birebir doğal uyum',
+            'Hafif, rahat ve görünmez bitiş',
+          ],
         },
       },
     ];
@@ -1002,7 +1031,7 @@
         { id: 'cut', label: t('catCut') },
         { id: 'color', label: t('catColor') },
         { id: 'treatments', label: t('catTreatments') },
-        { id: 'special', label: t('catSpecial') },
+        { id: 'extensions', label: t('catExtensions') },
       ];
 
       container.innerHTML = categories.map((cat) => {
@@ -1037,6 +1066,57 @@
         const title = service.name[currentLang] || service.name.sq;
         const desc = service.desc[currentLang] || service.desc.sq;
         const safeTitle = title.replace(/"/g, '&quot;');
+
+        // Featured full-width showcase card for Hair Extensions
+        if (service.featured) {
+          const highlights = (service.highlights && (service.highlights[currentLang] || service.highlights.sq)) || [];
+          const topMargin = filtered.length > 1 ? 'mt-8 sm:mt-10' : 'mt-6';
+
+          return `
+            <div data-service-title="${safeTitle}"
+              class="service-row featured-service-card lg:col-span-2 ${topMargin} p-6 sm:p-9 lg:p-10 cursor-pointer group">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+                <!-- Left: Eyebrow, Big Serif Title & Rich Description -->
+                <div class="lg:col-span-7">
+                  <div class="flex items-center gap-3 mb-3.5">
+                    <span class="text-[11px] font-medium tracking-[0.16em] text-gold tabular-nums">${num}</span>
+                    <span class="w-5 h-px bg-gold/60"></span>
+                    <span class="text-[11px] font-medium tracking-[0.22em] uppercase text-gold">${t('featuredEyebrow')}</span>
+                  </div>
+
+                  <h3 class="font-serif text-3xl sm:text-4xl lg:text-[2.6rem] font-light text-alabaster group-hover:text-gold-light transition-colors leading-[1.12]">
+                    ${title}
+                  </h3>
+
+                  <p class="mt-3.5 text-sm sm:text-[15px] font-light text-stone leading-[1.75] max-w-xl">
+                    ${desc}
+                  </p>
+                </div>
+
+                <!-- Right: 3 Key Selling Points + Solid Gold CTA -->
+                <div class="lg:col-span-5 lg:border-l lg:border-alabaster/10 lg:pl-10 flex flex-col justify-between gap-6">
+                  <ul class="space-y-2.5 text-xs sm:text-sm font-light text-alabaster/90">
+                    ${highlights.map((point) => `
+                      <li class="flex items-start gap-3">
+                        <span class="text-gold text-[10px] mt-1 shrink-0">◆</span>
+                        <span>${point}</span>
+                      </li>
+                    `).join('')}
+                  </ul>
+
+                  <div>
+                    <span class="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto btn-primary px-7 py-3.5 text-xs font-medium tracking-[0.16em] uppercase">
+                      <span>${t('featuredBookBtn')}</span>
+                      <span aria-hidden="true">↗</span>
+                    </span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          `;
+        }
 
         return `
           <button type="button" data-service-title="${safeTitle}"
