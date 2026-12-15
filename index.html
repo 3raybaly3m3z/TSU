@@ -2,19 +2,56 @@
 <html lang="sq" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Turkish Sallon Ufuk — Sallon Flokësh në Ferizaj</title>
-  <meta name="description" content="Turkish Sallon Ufuk në Ferizaj, Kosovë. Prerje precize, balayage, trajtime me keratinë dhe frizura për evente. Rezervime me telefon, Instagram ose Messenger." />
+  <meta name="description" content="Turkish Sallon Ufuk në Ferizaj, Kosovë. Prerje precize, balayage, trajtime me keratinë, zgjatje flokësh dhe frizura për evente. Rezervime me telefon, Instagram ose Messenger." />
   <meta name="theme-color" content="#0A0B0A" />
 
-  <!-- Favicon (uses your custom logo) -->
+  <!-- Favicon -->
   <link rel="icon" type="image/png" href="./images/logo.png" />
 
-  <!-- Open Graph / Social Sharing -->
+  <!-- Open Graph / Social Link Preview -->
   <meta property="og:title" content="Turkish Sallon Ufuk — Ferizaj" />
   <meta property="og:description" content="Sallon flokësh në rrugën Rexhep Bislimi, Ferizaj. Vlerësuar 5.0★ në Google." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://turkishsallonufuk.com" />
+  <meta property="og:image" content="https://turkishsallonufuk.com/images/hero.jpg" />
+
+  <!-- Local SEO Structured Data (Google HairSalon Schema) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HairSalon",
+    "name": "Turkish Sallon Ufuk",
+    "url": "https://turkishsallonufuk.com",
+    "image": "https://turkishsallonufuk.com/images/hero.jpg",
+    "telephone": "+38344792678",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rexhep Bislimi",
+      "addressLocality": "Ferizaj",
+      "postalCode": "70000",
+      "addressCountry": "XK"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 42.366167,
+      "longitude": 21.1575
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "09:00",
+        "closes": "19:30"
+      }
+    ],
+    "sameAs": [
+      "https://www.instagram.com/ufuk_turkish_sallon/",
+      "https://www.facebook.com/profile.php?id=100063491982014"
+    ]
+  }
+  </script>
 
   <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Inter (Clean Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,7 +68,7 @@
             obsidian: '#0A0B0A',
             surface: '#111312',
             surfaceLight: '#171A18',
-            forest: '#101C16',
+            forest: '#0E1A14',
             gold: {
               light: '#DEC28A',
               DEFAULT: '#C6A463',
@@ -67,7 +104,7 @@
       border-color: rgba(242, 239, 233, 0.09);
     }
     .hairline-gold {
-      border-color: rgba(198, 164, 99, 0.24);
+      border-color: rgba(198, 164, 99, 0.26);
     }
 
     .btn-primary {
@@ -88,6 +125,13 @@
       border-color: #C6A463;
       color: #DEC28A;
       background-color: rgba(198, 164, 99, 0.05);
+    }
+
+    /* Subtle emerald depth echoing the salon's botanical foliage walls */
+    .emerald-band {
+      background:
+        radial-gradient(ellipse 70% 120% at 15% 50%, rgba(22, 54, 38, 0.42) 0%, transparent 70%),
+        #0E1612;
     }
 
     /* Dark editorial styling for embedded Google Maps */
@@ -113,23 +157,28 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+
+    /* iOS safe-area support for sticky mobile bar */
+    .safe-bottom {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
   </style>
 </head>
 
-<body class="selection:bg-gold/25 selection:text-alabaster pb-16 md:pb-0">
+<body class="selection:bg-gold/25 selection:text-alabaster pb-20 md:pb-0">
 
   <!-- =========================================================
        1. HEADER / NAVIGATION
        ========================================================= -->
-  <header class="sticky top-0 z-50 bg-obsidian/90 backdrop-blur-md border-b hairline">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-6">
+  <header class="sticky top-0 z-50 bg-obsidian/92 backdrop-blur-md border-b hairline">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 sm:h-[88px] flex items-center justify-between gap-6">
 
-      <!-- Custom Logo (loads ./images/logo.png -> fallback ./images/logo.svg -> typographic fallback) -->
+      <!-- Custom Logo (slightly larger for crisp emblem legibility) -->
       <a href="#top" class="flex items-center gap-3 shrink-0 focus:outline-none group" aria-label="Turkish Sallon Ufuk">
         <img
           src="./images/logo.png"
           alt="Turkish Sallon Ufuk"
-          class="h-12 sm:h-14 w-auto max-w-[175px] object-contain transition-opacity duration-300 group-hover:opacity-85"
+          class="h-14 sm:h-16 w-auto max-w-[190px] object-contain transition-opacity duration-300 group-hover:opacity-85"
           onerror="if(!this.dataset.triedSvg){this.dataset.triedSvg='1';this.src='./images/logo.svg';}else{this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');}"
         />
         <div class="hidden leading-none">
@@ -140,20 +189,20 @@
 
       <!-- Desktop Navigation -->
       <nav class="hidden md:flex items-center gap-9 text-[12px] font-normal tracking-[0.14em] uppercase text-alabaster/75">
-        <a href="#services" class="hover:text-gold transition-colors" data-i18n="navServices">Shërbimet</a>
-        <a href="#atelier" class="hover:text-gold transition-colors" data-i18n="navAbout">Salloni</a>
-        <a href="#gallery" class="hover:text-gold transition-colors" data-i18n="navGallery">Galeria</a>
-        <a href="#location" class="hover:text-gold transition-colors" data-i18n="navLocation">Kontakt</a>
+        <a href="#atelier" data-nav-target="atelier" class="nav-link hover:text-gold transition-colors" data-i18n="navAbout">Salloni</a>
+        <a href="#services" data-nav-target="services" class="nav-link hover:text-gold transition-colors" data-i18n="navServices">Shërbimet</a>
+        <a href="#gallery" data-nav-target="gallery" class="nav-link hover:text-gold transition-colors" data-i18n="navGallery">Galeria</a>
+        <a href="#location" data-nav-target="location" class="nav-link hover:text-gold transition-colors" data-i18n="navLocation">Kontakt</a>
       </nav>
 
       <!-- Right Controls: Language Switcher + Reserve CTA -->
-      <div class="flex items-center gap-5">
-        <div class="flex items-center gap-1 text-[11px] font-medium tracking-[0.12em]" role="group" aria-label="Zgjedh gjuhën">
-          <button type="button" data-lang="sq" class="lang-btn px-1.5 py-1 transition-colors">SQ</button>
+      <div class="flex items-center gap-4 sm:gap-5">
+        <div class="flex items-center gap-0.5 text-[11px] font-medium tracking-[0.12em]" role="group" aria-label="Zgjedh gjuhën">
+          <button type="button" data-lang="sq" class="lang-btn px-2 py-2 transition-colors">SQ</button>
           <span class="text-alabaster/20 select-none">/</span>
-          <button type="button" data-lang="en" class="lang-btn px-1.5 py-1 transition-colors">EN</button>
+          <button type="button" data-lang="en" class="lang-btn px-2 py-2 transition-colors">EN</button>
           <span class="text-alabaster/20 select-none">/</span>
-          <button type="button" data-lang="tr" class="lang-btn px-1.5 py-1 transition-colors">TR</button>
+          <button type="button" data-lang="tr" class="lang-btn px-2 py-2 transition-colors">TR</button>
         </div>
 
         <button type="button" class="open-booking-btn hidden lg:inline-flex items-center gap-2 btn-primary px-5 py-2.5 text-[11px] font-medium tracking-[0.16em] uppercase">
@@ -161,7 +210,7 @@
         </button>
 
         <!-- Mobile Menu Toggle -->
-        <button id="mobile-menu-btn" type="button" class="md:hidden p-2 text-alabaster/85 hover:text-gold transition-colors" aria-label="Menu" aria-expanded="false">
+        <button id="mobile-menu-btn" type="button" class="md:hidden w-11 h-11 flex items-center justify-center -mr-2 text-alabaster/85 hover:text-gold transition-colors" aria-label="Menu" aria-expanded="false">
           <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
           <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
@@ -170,10 +219,10 @@
 
     <!-- Mobile Navigation Drawer -->
     <div id="mobile-drawer" class="hidden md:hidden bg-obsidian border-b hairline px-5 py-6 space-y-1">
-      <a href="#services" class="mobile-link block py-3 text-sm tracking-[0.14em] uppercase text-alabaster/85 hover:text-gold border-b hairline" data-i18n="navServices">Shërbimet</a>
-      <a href="#atelier" class="mobile-link block py-3 text-sm tracking-[0.14em] uppercase text-alabaster/85 hover:text-gold border-b hairline" data-i18n="navAbout">Salloni</a>
-      <a href="#gallery" class="mobile-link block py-3 text-sm tracking-[0.14em] uppercase text-alabaster/85 hover:text-gold border-b hairline" data-i18n="navGallery">Galeria</a>
-      <a href="#location" class="mobile-link block py-3 text-sm tracking-[0.14em] uppercase text-alabaster/85 hover:text-gold" data-i18n="navLocation">Kontakt</a>
+      <a href="#atelier" class="mobile-link block py-3.5 text-sm tracking-[0.14em] uppercase text-alabaster/85 hover:text-gold border-b hairline" data-i18n="navAbout">Salloni</a>
+      <a href="#services" class="mobile-link block py-3.5 text-sm tracking-[0.14em] uppercase text-alabaster/85 hover:text-gold border-b hairline" data-i18n="navServices">Shërbimet</a>
+      <a href="#gallery" class="mobile-link block py-3.5 text-sm tracking-[0.14em] uppercase text-alabaster/85 hover:text-gold border-b hairline" data-i18n="navGallery">Galeria</a>
+      <a href="#location" class="mobile-link block py-3.5 text-sm tracking-[0.14em] uppercase text-alabaster/85 hover:text-gold" data-i18n="navLocation">Kontakt</a>
       <div class="pt-4">
         <button type="button" class="open-booking-btn mobile-link w-full btn-primary py-3.5 text-xs font-medium tracking-[0.16em] uppercase">
           <span data-i18n="navBookFull">Rezervo Termin</span>
@@ -187,27 +236,27 @@
          2. EDITORIAL SPLIT HERO
          ========================================================= -->
     <section class="border-b hairline">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-10 pb-14 lg:pt-16 lg:pb-20">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-10 pb-14 lg:pt-14 lg:pb-20">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
           <!-- Left Column: Typography & Actions -->
           <div class="lg:col-span-7 flex flex-col justify-between">
             <div>
-              <p class="text-[11px] font-medium tracking-[0.24em] uppercase text-gold mb-6" data-i18n="heroEyebrow">
+              <p class="text-[11px] font-medium tracking-[0.24em] uppercase text-gold mb-5 sm:mb-6" data-i18n="heroEyebrow">
                 Rexhep Bislimi • Ferizaj, Kosovë
               </p>
 
-              <h1 class="font-serif text-5xl sm:text-6xl lg:text-[4.6rem] font-light tracking-[-0.015em] leading-[1.03] text-alabaster">
+              <h1 class="font-serif text-[2.85rem] sm:text-6xl lg:text-[4.65rem] font-light tracking-[-0.015em] leading-[1.03] text-alabaster">
                 <span data-i18n="heroTitle1">Mjeshtëri turke</span>
                 <span class="block italic text-gold-light font-light mt-1" data-i18n="heroTitle2">në çdo detaj.</span>
               </h1>
 
-              <p class="mt-7 text-sm sm:text-base font-light text-stone max-w-lg leading-[1.75]" data-i18n="heroSubtitle">
+              <p class="mt-6 sm:mt-7 text-sm sm:text-base font-light text-stone max-w-lg leading-[1.78]" data-i18n="heroSubtitle">
                 Prerje precize, balayage natyral, trajtime me keratinë dhe frizura për evente të veçanta — në një ambient modern në zemër të Ferizajt.
               </p>
 
               <!-- Primary & Secondary Actions -->
-              <div class="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+              <div class="mt-8 sm:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
                 <button type="button" class="open-booking-btn btn-primary px-8 py-4 text-xs font-medium tracking-[0.16em] uppercase text-center">
                   <span data-i18n="heroCtaBook">Rezervo Termin</span>
                 </button>
@@ -217,7 +266,7 @@
               </div>
             </div>
 
-            <!-- Understated Studio Metadata Strip -->
+            <!-- Studio Metadata Strip -->
             <div class="mt-12 lg:mt-16 pt-7 border-t hairline grid grid-cols-2 sm:grid-cols-3 gap-6 max-w-xl">
               <div>
                 <p class="text-[10px] tracking-[0.2em] uppercase text-stone" data-i18n="metaStatusLabel">Statusi</p>
@@ -237,8 +286,7 @@
             </div>
           </div>
 
-          <!-- Right Column: Architectural Portrait Frame -->
-          <!-- Uses ./images/hero.jpg if present, otherwise uses ./images/salon-1.jpg -->
+          <!-- Right Column: Clean Architectural Portrait Frame (no competing text overlay) -->
           <div class="lg:col-span-5">
             <div class="relative p-2.5 border hairline-gold bg-surface">
               <div class="relative aspect-[4/5] w-full overflow-hidden bg-surfaceLight">
@@ -248,11 +296,7 @@
                   class="w-full h-full object-cover"
                   onerror="if(!this.dataset.triedSalon){this.dataset.triedSalon='1';this.src='./images/salon-1.jpg';}"
                 />
-                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/55 via-transparent to-transparent"></div>
-                <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-[10px] tracking-[0.2em] uppercase text-alabaster/85">
-                  <span>Turkish Sallon Ufuk</span>
-                  <span class="text-gold-light">Ferizaj</span>
-                </div>
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/30 via-transparent to-transparent"></div>
               </div>
             </div>
           </div>
@@ -262,10 +306,10 @@
     </section>
 
     <!-- =========================================================
-         3. STUDIO PHILOSOPHY (BALANCED TWO-COLUMN LAYOUT)
+         3. STUDIO PHILOSOPHY
          ========================================================= -->
-    <section id="atelier" class="border-b hairline bg-surface/50">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-18 sm:py-20 lg:py-24">
+    <section id="atelier" class="scroll-mt-24 border-b hairline bg-surface/50">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-20 lg:py-24">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch reveal">
 
           <div class="lg:col-span-5 flex flex-col justify-between gap-8">
@@ -287,7 +331,7 @@
 
           <div class="lg:col-span-7 divide-y divide-alabaster/10 border-t border-b border-alabaster/10 flex flex-col justify-between">
             <div class="py-6 grid grid-cols-12 gap-4 items-baseline">
-              <span class="col-span-2 font-serif text-lg text-gold">01</span>
+              <span class="col-span-2 text-xs font-medium tracking-[0.16em] text-gold tabular-nums">01</span>
               <div class="col-span-10">
                 <h3 class="text-xs sm:text-sm font-medium tracking-[0.08em] uppercase text-alabaster" data-i18n="pillar1Title">Teknikë Turke & Përvojë</h3>
                 <p class="mt-2 text-sm font-light text-stone leading-relaxed" data-i18n="pillar1Desc">
@@ -297,7 +341,7 @@
             </div>
 
             <div class="py-6 grid grid-cols-12 gap-4 items-baseline">
-              <span class="col-span-2 font-serif text-lg text-gold">02</span>
+              <span class="col-span-2 text-xs font-medium tracking-[0.16em] text-gold tabular-nums">02</span>
               <div class="col-span-10">
                 <h3 class="text-xs sm:text-sm font-medium tracking-[0.08em] uppercase text-alabaster" data-i18n="pillar2Title">Produkte Profesionale</h3>
                 <p class="mt-2 text-sm font-light text-stone leading-relaxed" data-i18n="pillar2Desc">
@@ -307,7 +351,7 @@
             </div>
 
             <div class="py-6 grid grid-cols-12 gap-4 items-baseline">
-              <span class="col-span-2 font-serif text-lg text-gold">03</span>
+              <span class="col-span-2 text-xs font-medium tracking-[0.16em] text-gold tabular-nums">03</span>
               <div class="col-span-10">
                 <h3 class="text-xs sm:text-sm font-medium tracking-[0.08em] uppercase text-alabaster" data-i18n="pillar3Title">Ambient i Qetë & Modern</h3>
                 <p class="mt-2 text-sm font-light text-stone leading-relaxed" data-i18n="pillar3Desc">
@@ -322,12 +366,12 @@
     </section>
 
     <!-- =========================================================
-         4. SERVICES MENU (NO PRICES)
+         4. SERVICES MENU (8 BALANCED ITEMS, NO PRICES)
          ========================================================= -->
-    <section id="services" class="border-b hairline">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 lg:py-28">
+    <section id="services" class="scroll-mt-24 border-b hairline">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-20 lg:py-28">
 
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12 reveal">
           <div>
             <p class="text-[11px] font-medium tracking-[0.24em] uppercase text-gold mb-3" data-i18n="servicesEyebrow">Menuja e Shërbimeve</p>
             <h2 class="font-serif text-4xl sm:text-5xl font-light text-alabaster" data-i18n="servicesTitle">Shërbimet</h2>
@@ -338,7 +382,7 @@
         </div>
 
         <!-- Category Tabs -->
-        <div id="service-tabs" class="flex items-center gap-7 overflow-x-auto no-scrollbar border-b hairline mb-4 reveal" role="tablist">
+        <div id="service-tabs" class="flex items-center gap-7 overflow-x-auto no-scrollbar border-b hairline mb-2 reveal" role="tablist">
           <!-- Populated by JS -->
         </div>
 
@@ -352,13 +396,12 @@
 
     <!-- =========================================================
          5. PORTFOLIO GALLERY (AUTO-HIDES MISSING SLOTS, NO LABELS)
-         Upload any photos you want into images/ as salon-1.jpg ... salon-12.jpg.
-         Only uploaded files are displayed — no stock photos or empty boxes.
+         Tip: Upload 6 or 9 photos (salon-1.jpg ... salon-9.jpg) for an exact 3-col grid.
          ========================================================= -->
-    <section id="gallery" class="border-b hairline bg-surface/40">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 lg:py-28">
+    <section id="gallery" class="scroll-mt-24 border-b hairline bg-surface/40">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-20 lg:py-28">
 
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 sm:mb-12 reveal">
           <div>
             <p class="text-[11px] font-medium tracking-[0.24em] uppercase text-gold mb-3" data-i18n="galleryEyebrow">Portfolio</p>
             <h2 class="font-serif text-4xl sm:text-5xl font-light text-alabaster" data-i18n="galleryTitle">Punët & Studioja</h2>
@@ -378,9 +421,9 @@
     </section>
 
     <!-- =========================================================
-         6. AUTHENTIC REPUTATION BAND
+         6. AUTHENTIC REPUTATION BAND (SUBTLE EMERALD DEPTH)
          ========================================================= -->
-    <section class="border-b hairline bg-forest/45">
+    <section class="border-b hairline-gold emerald-band">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 lg:py-20 reveal">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
@@ -409,8 +452,8 @@
     <!-- =========================================================
          7. LOCATION, HOURS & DARK MAP
          ========================================================= -->
-    <section id="location">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 lg:py-28">
+    <section id="location" class="scroll-mt-24">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-20 lg:py-28">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch reveal">
 
           <!-- Left: Contact Details & Opening Hours -->
@@ -420,17 +463,19 @@
               <h2 class="font-serif text-4xl sm:text-5xl font-light text-alabaster mb-10" data-i18n="locTitle">Lokacioni & Orari</h2>
 
               <div class="space-y-7 text-sm">
-                <!-- Address -->
+                <!-- Address + Copy Button -->
                 <div class="pb-6 border-b hairline">
                   <p class="text-[10px] tracking-[0.2em] uppercase text-stone mb-2" data-i18n="labelAddress">Adresa</p>
                   <p class="text-alabaster font-normal">Rexhep Bislimi, Ferizaj 70000, Kosovë</p>
-                  <p class="text-xs text-stone mt-1">42°21'58.2"N 21°09'27.0"E</p>
+                  <button id="copy-address-btn" type="button" class="mt-2.5 text-[11px] tracking-[0.14em] uppercase text-gold hover:text-gold-light transition-colors focus:outline-none">
+                    <span data-i18n="copyAddress">Kopjo adresën</span>
+                  </button>
                 </div>
 
                 <!-- Appointments (Phone, Instagram, Messenger) -->
                 <div class="pb-6 border-b hairline">
                   <p class="text-[10px] tracking-[0.2em] uppercase text-stone mb-2" data-i18n="labelPhone">Rezervimet</p>
-                  <a href="tel:+38344792678" class="inline-block font-serif text-2xl text-alabaster hover:text-gold transition-colors">
+                  <a href="tel:+38344792678" class="inline-block font-serif text-2xl sm:text-[1.75rem] text-alabaster hover:text-gold transition-colors">
                     +383 44 792 678
                   </a>
                   <div class="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs tracking-[0.12em] uppercase">
@@ -452,7 +497,7 @@
                   <div class="space-y-2.5 text-sm font-light">
                     <div class="flex justify-between">
                       <span class="text-stone" data-i18n="daysMonSat">E Hënë – E Shtunë</span>
-                      <span class="text-alabaster">09:00 – 19:30</span>
+                      <span class="text-alabaster tabular-nums">09:00 – 19:30</span>
                     </div>
                     <div class="flex justify-between">
                       <span class="text-stone" data-i18n="daySun">E Diel</span>
@@ -465,12 +510,12 @@
           </div>
 
           <!-- Right: Dark-Styled Embedded Map -->
-          <div class="lg:col-span-7 flex flex-col border hairline bg-surface min-h-[380px]">
-            <div class="relative flex-1 w-full min-h-[320px] overflow-hidden bg-obsidian">
+          <div class="lg:col-span-7 flex flex-col border hairline bg-surface min-h-[360px] sm:min-h-[400px]">
+            <div class="relative flex-1 w-full min-h-[300px] overflow-hidden bg-obsidian">
               <iframe
                 title="Harta e Turkish Sallon Ufuk në Ferizaj"
                 src="https://maps.google.com/maps?q=42.366167,21.157500&z=16&output=embed"
-                class="w-full h-full min-h-[320px] border-0 dark-map"
+                class="w-full h-full min-h-[300px] border-0 dark-map"
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
                 allowfullscreen>
@@ -499,7 +544,7 @@
         <img
           src="./images/logo.png"
           alt="Turkish Sallon Ufuk"
-          class="h-10 w-auto max-w-[140px] object-contain opacity-90"
+          class="h-11 w-auto max-w-[150px] object-contain opacity-90"
           onerror="if(!this.dataset.triedSvg){this.dataset.triedSvg='1';this.src='./images/logo.svg';}else{this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');}"
         />
         <span class="hidden font-serif text-lg tracking-[0.18em] text-alabaster">UFUK</span>
@@ -514,24 +559,26 @@
   </footer>
 
   <!-- =========================================================
-       MOBILE STICKY ACTION BAR (Phone, Instagram, Messenger, Map)
+       MOBILE STICKY ACTION BAR (WITH SAFE-AREA PADDING)
        ========================================================= -->
-  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-obsidian/95 backdrop-blur-md border-t hairline grid grid-cols-4 divide-x divide-alabaster/10">
-    <a href="tel:+38344792678" class="flex items-center justify-center py-3.5 bg-gold text-obsidian text-[11px] font-semibold tracking-[0.1em] uppercase">
-      <span data-i18n="mobCall">Thirr</span>
-    </a>
-    <a href="https://www.instagram.com/ufuk_turkish_sallon/" target="_blank" rel="noopener noreferrer"
-       class="js-instagram-link flex items-center justify-center py-3.5 text-alabaster/90 text-[11px] font-medium tracking-[0.06em] uppercase">
-      <span>Instagram</span>
-    </a>
-    <a href="https://m.me/100063491982014" target="_blank" rel="noopener noreferrer"
-       class="js-messenger-link flex items-center justify-center py-3.5 text-alabaster/90 text-[11px] font-medium tracking-[0.06em] uppercase">
-      <span>Messenger</span>
-    </a>
-    <a href="https://www.google.com/maps/search/?api=1&query=42.366167,21.157500" target="_blank" rel="noopener noreferrer"
-       class="flex items-center justify-center py-3.5 text-alabaster/90 text-[11px] font-medium tracking-[0.08em] uppercase">
-      <span data-i18n="mobMap">Harta</span>
-    </a>
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-obsidian/95 backdrop-blur-md border-t hairline safe-bottom">
+    <div class="grid grid-cols-4 divide-x divide-alabaster/10">
+      <a href="tel:+38344792678" class="flex items-center justify-center py-3.5 bg-gold text-obsidian text-[11px] font-semibold tracking-[0.1em] uppercase">
+        <span data-i18n="mobCall">Thirr</span>
+      </a>
+      <a href="https://www.instagram.com/ufuk_turkish_sallon/" target="_blank" rel="noopener noreferrer"
+         class="js-instagram-link flex items-center justify-center py-3.5 text-alabaster/90 text-[11px] font-medium tracking-[0.05em] uppercase">
+        <span>Instagram</span>
+      </a>
+      <a href="https://m.me/100063491982014" target="_blank" rel="noopener noreferrer"
+         class="js-messenger-link flex items-center justify-center py-3.5 text-alabaster/90 text-[11px] font-medium tracking-[0.05em] uppercase">
+        <span>Messenger</span>
+      </a>
+      <a href="https://www.google.com/maps/search/?api=1&query=42.366167,21.157500" target="_blank" rel="noopener noreferrer"
+         class="flex items-center justify-center py-3.5 text-alabaster/90 text-[11px] font-medium tracking-[0.08em] uppercase">
+        <span data-i18n="mobMap">Harta</span>
+      </a>
+    </div>
   </div>
 
   <!-- =========================================================
@@ -539,7 +586,7 @@
        ========================================================= -->
   <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/90 backdrop-blur-sm p-5" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
     <div class="relative w-full max-w-md bg-surface border hairline-gold p-7 sm:p-9 shadow-2xl">
-      <button id="booking-modal-close" type="button" class="absolute top-5 right-5 w-9 h-9 flex items-center justify-center text-stone hover:text-alabaster transition-colors text-lg" aria-label="Mbyll">✕</button>
+      <button id="booking-modal-close" type="button" class="absolute top-4 right-4 w-10 h-10 flex items-center justify-center text-stone hover:text-alabaster transition-colors text-lg" aria-label="Mbyll">✕</button>
 
       <p class="text-[10px] font-medium tracking-[0.24em] uppercase text-gold" data-i18n="modalEyebrow">Rezervimet</p>
       <h3 id="booking-modal-title" class="font-serif text-3xl sm:text-4xl font-light text-alabaster mt-2" data-i18n="modalTitle">Rezervo Terminin</h3>
@@ -572,17 +619,21 @@
   </div>
 
   <!-- =========================================================
-       GALLERY LIGHTBOX (CLEAN PHOTO VIEW + PREV / NEXT)
+       GALLERY LIGHTBOX (TOUCH SWIPE + KEYBOARD + PREV/NEXT)
        ========================================================= -->
-  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/95 backdrop-blur-sm p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Galeria">
-    <button id="lightbox-close" type="button" class="absolute top-5 right-5 w-11 h-11 flex items-center justify-center text-alabaster/75 hover:text-gold transition-colors text-xl" aria-label="Mbyll">✕</button>
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/95 backdrop-blur-sm p-4 sm:p-8 select-none" role="dialog" aria-modal="true" aria-label="Galeria">
+    <button id="lightbox-close" type="button" class="absolute top-4 right-4 sm:top-5 sm:right-5 w-11 h-11 flex items-center justify-center text-alabaster/75 hover:text-gold transition-colors text-xl z-10" aria-label="Mbyll">✕</button>
 
-    <button id="lightbox-prev" type="button" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center border hairline bg-obsidian/70 text-alabaster hover:border-gold hover:text-gold transition-colors" aria-label="Fotoja e mëparshme">←</button>
-    <button id="lightbox-next" type="button" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center border hairline bg-obsidian/70 text-alabaster hover:border-gold hover:text-gold transition-colors" aria-label="Fotoja tjetër">→</button>
+    <button id="lightbox-prev" type="button" class="hidden sm:flex absolute left-6 top-1/2 -translate-y-1/2 w-11 h-11 items-center justify-center border hairline bg-obsidian/70 text-alabaster hover:border-gold hover:text-gold transition-colors" aria-label="Fotoja e mëparshme">←</button>
+    <button id="lightbox-next" type="button" class="hidden sm:flex absolute right-6 top-1/2 -translate-y-1/2 w-11 h-11 items-center justify-center border hairline bg-obsidian/70 text-alabaster hover:border-gold hover:text-gold transition-colors" aria-label="Fotoja tjetër">→</button>
 
     <div class="max-w-4xl w-full flex flex-col items-center">
-      <img id="lightbox-img" src="" alt="Turkish Sallon Ufuk" class="max-h-[80vh] w-auto max-w-full border hairline object-contain" />
-      <span id="lightbox-counter" class="mt-4 text-xs tracking-[0.2em] text-gold">01 / 01</span>
+      <img id="lightbox-img" src="" alt="Turkish Sallon Ufuk" class="max-h-[78vh] w-auto max-w-full border hairline object-contain" />
+      <div class="mt-4 flex items-center gap-6 text-xs tracking-[0.2em] text-gold tabular-nums">
+        <button id="lightbox-prev-mob" type="button" class="sm:hidden px-3 py-1.5 border hairline text-alabaster" aria-label="Mbrapa">←</button>
+        <span id="lightbox-counter">01 / 01</span>
+        <button id="lightbox-next-mob" type="button" class="sm:hidden px-3 py-1.5 border hairline text-alabaster" aria-label="Para">→</button>
+      </div>
     </div>
   </div>
 
@@ -597,6 +648,7 @@
     const INSTAGRAM_URL = 'https://www.instagram.com/ufuk_turkish_sallon/';
     const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=100063491982014';
     const MESSENGER_URL = 'https://m.me/100063491982014';
+    const SALON_ADDRESS = 'Rexhep Bislimi, Ferizaj 70000, Kosovo';
 
     // Salon hours (24h format, Europe/Belgrade timezone)
     const OPENING_HOURS = {
@@ -609,8 +661,7 @@
 
     // ---------------------------------------------------------
     // 2. GALLERY PHOTOS (NO LABELS, NO STOCK PHOTOS)
-    // Drop any photos you want into images/ as salon-1.jpg ... salon-12.jpg.
-    // Any missing file is automatically hidden. Add more filenames if needed.
+    // Only uploaded files appear; missing filenames hide themselves.
     // ---------------------------------------------------------
     const GALLERY_IMAGES = [
       './images/salon-1.jpg',
@@ -666,7 +717,7 @@
         catCut: 'Prerje & Stilim',
         catColor: 'Ngjyrosje & Balayage',
         catTreatments: 'Trajtime',
-        catSpecial: 'Evente & Nuse',
+        catSpecial: 'Evente & Extensions',
         galleryEyebrow: 'Portfolio',
         galleryTitle: 'Punët & Studioja',
         repEyebrow: 'Besimi i Klientëve',
@@ -676,6 +727,8 @@
         locEyebrow: 'Na Vizitoni',
         locTitle: 'Lokacioni & Orari',
         labelAddress: 'Adresa',
+        copyAddress: 'Kopjo adresën',
+        copiedAddress: 'Adresa u kopjua ✓',
         labelPhone: 'Rezervimet',
         labelHours: 'Orari i Punës',
         daysMonSat: 'E Hënë – E Shtunë',
@@ -729,7 +782,7 @@
         catCut: 'Cut & Styling',
         catColor: 'Color & Balayage',
         catTreatments: 'Treatments',
-        catSpecial: 'Bridal & Events',
+        catSpecial: 'Events & Extensions',
         galleryEyebrow: 'Portfolio',
         galleryTitle: 'Selected Work',
         repEyebrow: 'Reputation',
@@ -739,6 +792,8 @@
         locEyebrow: 'Visit',
         locTitle: 'Location & Hours',
         labelAddress: 'Address',
+        copyAddress: 'Copy address',
+        copiedAddress: 'Address copied ✓',
         labelPhone: 'Appointments',
         labelHours: 'Opening Hours',
         daysMonSat: 'Monday – Saturday',
@@ -792,7 +847,7 @@
         catCut: 'Kesim & Fön',
         catColor: 'Boya & Balyaj',
         catTreatments: 'Bakımlar',
-        catSpecial: 'Gelin & Özel Gün',
+        catSpecial: 'Özel Gün & Kaynak',
         galleryEyebrow: 'Portföy',
         galleryTitle: 'Çalışmalar & Stüdyo',
         repEyebrow: 'Güven',
@@ -802,6 +857,8 @@
         locEyebrow: 'Ziyaret Edin',
         locTitle: 'Konum & Saatler',
         labelAddress: 'Adres',
+        copyAddress: 'Adresi kopyala',
+        copiedAddress: 'Adres kopyalandı ✓',
         labelPhone: 'Randevu',
         labelHours: 'Çalışma Saatleri',
         daysMonSat: 'Pazartesi – Cumartesi',
@@ -823,7 +880,7 @@
     };
 
     // ---------------------------------------------------------
-    // 4. SERVICES (NO PRICES)
+    // 4. SERVICES (8 BALANCED ITEMS — 2 PER CATEGORY, NO PRICES)
     // ---------------------------------------------------------
     const SERVICES = [
       {
@@ -860,6 +917,11 @@
         category: 'special',
         name: { sq: 'Frizura për Nuse & Evente', en: 'Bridal & Event Styling', tr: 'Gelin & Özel Gün Saçı' },
         desc: { sq: 'Frizura elegante me qëndrueshmëri gjatë gjithë mbrëmjes.', en: 'Refined updos and occasion waves designed to hold all night.', tr: 'Düğün ve davetler için gün boyu kalıcı zarif tasarımlar.' },
+      },
+      {
+        category: 'special',
+        name: { sq: 'Zgjatje Flokësh (Extensions)', en: 'Hair Extensions', tr: 'Saç Kaynak (Extensions)' },
+        desc: { sq: 'Zgjatje natyrale me flokë cilësorë për gjatësi dhe volum të plotë.', en: 'Natural-looking hair extensions tailored for seamless length and fullness.', tr: 'Doğal görünümlü, saç dokunuza uyumlu uzunluk ve dolgunluk uygulamaları.' },
       },
     ];
 
@@ -945,9 +1007,9 @@
 
         return `
           <button type="button" data-service-title="${safeTitle}"
-            class="service-row group w-full text-left py-6 border-b hairline flex items-start justify-between gap-6 transition-colors hover:border-gold/40 focus:outline-none">
-            <div class="flex items-baseline gap-4 min-w-0">
-              <span class="font-serif text-sm text-gold/75 shrink-0">${num}</span>
+            class="service-row group w-full text-left py-6 px-3 -mx-3 border-b hairline flex items-start justify-between gap-5 transition-colors hover:border-gold/40 hover:bg-alabaster/[0.02] focus:outline-none">
+            <div class="flex items-start gap-4 min-w-0">
+              <span class="mt-2 text-[11px] font-medium tracking-[0.16em] text-gold/80 tabular-nums shrink-0">${num}</span>
               <div class="min-w-0">
                 <h3 class="font-serif text-2xl sm:text-[1.65rem] font-normal text-alabaster group-hover:text-gold-light transition-colors leading-snug">
                   ${title}
@@ -957,7 +1019,7 @@
                 </p>
               </div>
             </div>
-            <span class="shrink-0 mt-1.5 text-[11px] tracking-[0.14em] uppercase text-gold/80 group-hover:text-gold transition-colors">
+            <span class="shrink-0 mt-2 text-[11px] tracking-[0.14em] uppercase text-gold/80 group-hover:text-gold transition-colors">
               ${t('bookBtn')} ↗
             </span>
           </button>
@@ -971,7 +1033,7 @@
       });
     }
 
-    // Loads only images that actually exist in ./images/ — no broken tiles or placeholders
+    // Loads only real images found in ./images/ — no broken tiles or stock placeholders
     function initGallery() {
       const grid = document.getElementById('gallery-grid');
       grid.innerHTML = '';
@@ -987,13 +1049,15 @@
         img.loading = 'lazy';
         img.className = 'w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]';
 
+        const hoverOverlay = document.createElement('div');
+        hoverOverlay.className = 'pointer-events-none absolute inset-0 bg-obsidian/0 group-hover:bg-obsidian/15 transition-colors duration-300';
+
         img.addEventListener('load', () => {
           btn.classList.remove('hidden');
           loadedGallery.push({ order, src });
           loadedGallery.sort((a, b) => a.order - b.order);
 
-          // Use a balanced 2-column layout if only 2 photos are uploaded, 3-column otherwise
-          if (loadedGallery.length === 2) {
+          if (loadedGallery.length === 2 || loadedGallery.length === 4) {
             grid.classList.remove('md:grid-cols-3');
             grid.classList.add('md:grid-cols-2');
           } else {
@@ -1012,6 +1076,7 @@
         });
 
         btn.appendChild(img);
+        btn.appendChild(hoverOverlay);
         grid.appendChild(btn);
       });
     }
@@ -1064,7 +1129,7 @@
     }
 
     // ---------------------------------------------------------
-    // 7. MODALS & NAVIGATION INTERACTIONS
+    // 7. MODALS, TOUCH SWIPE LIGHTBOX, COPY ADDRESS & NAV
     // ---------------------------------------------------------
     const bookingModal = document.getElementById('booking-modal');
     const bookingServiceEl = document.getElementById('booking-modal-service');
@@ -1096,10 +1161,11 @@
       if (e.target === bookingModal) closeBookingModal();
     });
 
-    // Lightbox with Prev/Next
+    // Lightbox with Prev/Next + Mobile Touch Swipe
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     const lightboxCounter = document.getElementById('lightbox-counter');
+    let touchStartX = 0;
 
     function showLightboxImage(idx) {
       if (!loadedGallery.length) return;
@@ -1124,9 +1190,24 @@
     document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
     document.getElementById('lightbox-prev').addEventListener('click', () => showLightboxImage(currentLightboxIdx - 1));
     document.getElementById('lightbox-next').addEventListener('click', () => showLightboxImage(currentLightboxIdx + 1));
+    document.getElementById('lightbox-prev-mob').addEventListener('click', () => showLightboxImage(currentLightboxIdx - 1));
+    document.getElementById('lightbox-next-mob').addEventListener('click', () => showLightboxImage(currentLightboxIdx + 1));
+
     lightbox.addEventListener('click', (e) => {
       if (e.target === lightbox) closeLightbox();
     });
+
+    lightbox.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    lightbox.addEventListener('touchend', (e) => {
+      const deltaX = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(deltaX) > 45) {
+        if (deltaX < 0) showLightboxImage(currentLightboxIdx + 1);
+        else showLightboxImage(currentLightboxIdx - 1);
+      }
+    }, { passive: true });
 
     document.addEventListener('keydown', (e) => {
       if (!lightbox.classList.contains('hidden')) {
@@ -1136,6 +1217,32 @@
       } else if (!bookingModal.classList.contains('hidden') && e.key === 'Escape') {
         closeBookingModal();
       }
+    });
+
+    // Copy Address with file:// fallback
+    const copyBtn = document.getElementById('copy-address-btn');
+    let copyTimer = null;
+    copyBtn.addEventListener('click', async () => {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(SALON_ADDRESS);
+        } else {
+          const temp = document.createElement('textarea');
+          temp.value = SALON_ADDRESS;
+          temp.style.position = 'fixed';
+          temp.style.opacity = '0';
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          temp.remove();
+        }
+        const span = copyBtn.querySelector('span');
+        span.textContent = t('copiedAddress');
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => {
+          span.textContent = t('copyAddress');
+        }, 2200);
+      } catch (e) {}
     });
 
     // Mobile Menu
@@ -1165,6 +1272,25 @@
       });
     });
 
+    // Active Desktop Nav Link Highlighting on Scroll
+    const navLinks = document.querySelectorAll('.nav-link');
+    const trackedSections = ['atelier', 'services', 'gallery', 'location']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    function updateActiveNav() {
+      const scrollY = window.scrollY + 140;
+      let activeId = '';
+      trackedSections.forEach((sec) => {
+        if (scrollY >= sec.offsetTop) activeId = sec.id;
+      });
+      navLinks.forEach((link) => {
+        const isCurrent = link.getAttribute('data-nav-target') === activeId;
+        link.classList.toggle('text-gold', isCurrent);
+      });
+    }
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+
     // Subtle Scroll Reveal
     if ('IntersectionObserver' in window) {
       document.documentElement.classList.add('js-reveal');
@@ -1187,6 +1313,7 @@
     syncSocialLinks();
     initGallery();
     applyTranslations();
+    updateActiveNav();
   </script>
 </body>
 </html>
