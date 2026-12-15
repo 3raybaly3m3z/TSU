@@ -173,7 +173,7 @@
   <header class="sticky top-0 z-50 bg-obsidian/92 backdrop-blur-md border-b hairline">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 sm:h-[88px] flex items-center justify-between gap-6">
 
-      <!-- Custom Logo (slightly larger for crisp emblem legibility) -->
+      <!-- Custom Logo -->
       <a href="#top" class="flex items-center gap-3 shrink-0 focus:outline-none group" aria-label="Turkish Sallon Ufuk">
         <img
           src="./images/logo.png"
@@ -286,7 +286,7 @@
             </div>
           </div>
 
-          <!-- Right Column: Clean Architectural Portrait Frame (no competing text overlay) -->
+          <!-- Right Column: Clean Architectural Portrait Frame -->
           <div class="lg:col-span-5">
             <div class="relative p-2.5 border hairline-gold bg-surface">
               <div class="relative aspect-[4/5] w-full overflow-hidden bg-surfaceLight">
@@ -395,8 +395,7 @@
     </section>
 
     <!-- =========================================================
-         5. PORTFOLIO GALLERY (AUTO-HIDES MISSING SLOTS, NO LABELS)
-         Tip: Upload 6 or 9 photos (salon-1.jpg ... salon-9.jpg) for an exact 3-col grid.
+         5. PORTFOLIO GALLERY (AUTO-DETECTS UPLOADED PHOTOS)
          ========================================================= -->
     <section id="gallery" class="scroll-mt-24 border-b hairline bg-surface/40">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-20 lg:py-28">
@@ -414,7 +413,7 @@
         </div>
 
         <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5 reveal">
-          <!-- Populated dynamically with only the real images found in ./images/ -->
+          <!-- Populated dynamically with all real images found in ./images/ -->
         </div>
 
       </div>
@@ -661,7 +660,7 @@
 
     // ---------------------------------------------------------
     // 2. GALLERY PHOTOS (NO LABELS, NO STOCK PHOTOS)
-    // Only uploaded files appear; missing filenames hide themselves.
+    // Only uploaded files appear; missing filenames are skipped cleanly.
     // ---------------------------------------------------------
     const GALLERY_IMAGES = [
       './images/salon-1.jpg',
@@ -1033,51 +1032,50 @@
       });
     }
 
-    // Loads only real images found in ./images/ — no broken tiles or stock placeholders
+    // Probes and renders all real images found in ./images/ cleanly over HTTPS
     function initGallery() {
       const grid = document.getElementById('gallery-grid');
       grid.innerHTML = '';
+      loadedGallery = [];
+
+      const renderLoadedGrid = () => {
+        grid.innerHTML = '';
+        if (loadedGallery.length === 2 || loadedGallery.length === 4) {
+          grid.classList.remove('md:grid-cols-3');
+          grid.classList.add('md:grid-cols-2');
+        } else {
+          grid.classList.remove('md:grid-cols-2');
+          grid.classList.add('md:grid-cols-3');
+        }
+
+        loadedGallery.forEach((item, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'group relative aspect-square w-full overflow-hidden bg-surfaceLight border hairline focus:outline-none focus:border-gold';
+
+          const img = document.createElement('img');
+          img.src = item.src;
+          img.alt = 'Turkish Sallon Ufuk';
+          img.className = 'w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]';
+
+          const hoverOverlay = document.createElement('div');
+          hoverOverlay.className = 'pointer-events-none absolute inset-0 bg-obsidian/0 group-hover:bg-obsidian/15 transition-colors duration-300';
+
+          btn.addEventListener('click', () => openLightbox(idx));
+          btn.appendChild(img);
+          btn.appendChild(hoverOverlay);
+          grid.appendChild(btn);
+        });
+      };
 
       GALLERY_IMAGES.forEach((src, order) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'hidden group relative aspect-square w-full overflow-hidden bg-surfaceLight border hairline focus:outline-none focus:border-gold';
-
-        const img = document.createElement('img');
-        img.src = src;
-        img.alt = 'Turkish Sallon Ufuk';
-        img.loading = 'lazy';
-        img.className = 'w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]';
-
-        const hoverOverlay = document.createElement('div');
-        hoverOverlay.className = 'pointer-events-none absolute inset-0 bg-obsidian/0 group-hover:bg-obsidian/15 transition-colors duration-300';
-
-        img.addEventListener('load', () => {
-          btn.classList.remove('hidden');
+        const probe = new Image();
+        probe.onload = () => {
           loadedGallery.push({ order, src });
           loadedGallery.sort((a, b) => a.order - b.order);
-
-          if (loadedGallery.length === 2 || loadedGallery.length === 4) {
-            grid.classList.remove('md:grid-cols-3');
-            grid.classList.add('md:grid-cols-2');
-          } else {
-            grid.classList.remove('md:grid-cols-2');
-            grid.classList.add('md:grid-cols-3');
-          }
-        });
-
-        img.addEventListener('error', () => {
-          btn.remove();
-        });
-
-        btn.addEventListener('click', () => {
-          const idx = loadedGallery.findIndex((item) => item.src === src);
-          if (idx !== -1) openLightbox(idx);
-        });
-
-        btn.appendChild(img);
-        btn.appendChild(hoverOverlay);
-        grid.appendChild(btn);
+          renderLoadedGrid();
+        };
+        probe.src = src;
       });
     }
 
@@ -1219,7 +1217,7 @@
       }
     });
 
-    // Copy Address with file:// fallback
+    // Copy Address with fallback
     const copyBtn = document.getElementById('copy-address-btn');
     let copyTimer = null;
     copyBtn.addEventListener('click', async () => {
